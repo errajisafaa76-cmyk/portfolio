@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Web Developer & Security Specialist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: transparent;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(to bottom right, #2563eb, #9333ea);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            
+            color: #4c1d2f;
+            font-size: 1.5rem;          
+    font-weight: 700;
+    letter-spacing: 0.08em;
+   
+    text-transform: uppercase;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #72095b;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        
+        .hero {
+            min-height: 100vh;
+            padding-top: 8rem;
+            padding-bottom: 5rem;
+            text-align: center;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('imageP.png');
+            background-size: 40%;
+            background-position: right center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+
+        rgba(249, 168, 212, 0.55) 0%,
+        rgba(236, 72, 153, 0.25) 45%,
+        rgba(255, 255, 255, 0.1) 70%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    z-index: 1;
+}    
+
+
+    
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content-wrapper {
+            max-width: 1280px;
+            width: 100%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-badge span {
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+           color: #4c1d2f;
+           text-shadow: none;
+           margin-bottom: 1.5rem;
+            
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+       
+       
+        .gradient-text {
+    background: linear-gradient(
+        to right,
+        #6d2e46,
+        #a8557a
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+            background-clip: text;
+            text-shadow: none;
+}
+        
+.hero-description {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    max-width: 480px;   
+    margin-top: 0.5rem;
+    margin-bottom: 2.5rem;
+    color: #4b5563;
+    font-weight: 500;
+}
+.hero {
+    text-align: left;
+}
+
+.hero h1,
+.hero-description {
+    max-width: 540px;
+}
+
+       
+        .hero-buttons {
+         display: flex;
+                
+         margin-top: 25rem;  
+         margin-bottom: 1rem;
+        justify-content: center; 
+}
+.hero-description strong {
+    color: #4c1d2f;
+    font-weight: 600;
+}
+
+        .btn {
+            padding: 0rem 2rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+    background: rgba(255, 255, 255, 0.85);
+    color: #6d2e46;
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 2rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid rgba(109, 46, 70, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: all 0.35s ease;
+}
+
+.btn-primary:hover {
+    background: #943c62;
+}
+
+       
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: #4c1d2f;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .scroll-indicator {
+            display: none;
+        }
+        
+        .scroll-indicator svg {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .scroll-indicator svg path {
+            stroke: white;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+       
+        section {
+            padding: 5rem 1rem;
+        }
+
+        .section-white {
+            background: white;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-subtitle {
+            color: #4b5563;
+            text-align: center;
+            max-width: 42rem;
+            margin: 0 auto 3rem;
+        }
+
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .about-card {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-card p {
+            color: #4b5563;
+            line-height: 1.75;
+        }
+
+        .experience-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-title {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .experience-company {
+            font-size: 0.875rem;
+            color: #4c1d2f;
+        }
+
+        .experience-period {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .cert-name {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-year {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+            transform: translateY(-8px);
+        }
+
+        .project-color-bar {
+            height: 8px;
+        }
+
+        .color-red { background: #ef4444; }
+        .color-blue { background: #3b82f6; }
+        .color-purple { background: #a855f7; }
+        .color-green { background: #22c55e; }
+        .color-yellow { background: #eab308; }
+        .color-indigo { background: #6366f1; }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .icon-red { background: #fee2e2; color: #ef4444; }
+        .icon-blue { background: #dbeafe; color: #3b82f6; }
+        .icon-purple { background: #f3e8ff; color: #a855f7; }
+        .icon-green { background: #dcfce7; color: #22c55e; }
+        .icon-yellow { background: #fef3c7; color: #eab308; }
+        .icon-indigo { background: #e0e7ff; color: #6366f1; }
+
+        .project-category {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #6b7280;
+            background: #f3f4f6;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: #4b5563;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-badge {
+            font-size: 0.75rem;
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-link {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .link-code {
+            border: 2px solid #e5e7eb;
+            color: #374151;
+        }
+
+        .link-code:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .link-demo {
+            background: #4c1d2f;
+            color: white;
+        }
+
+        .link-demo:hover {
+            background: #4c1d2f;
+        }
+
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .skill-percentage {
+            font-weight: 600;
+        }
+
+        .skill-percentage-blue { color: #2563eb; }
+        .skill-percentage-red { color: #ef4444; }
+
+        .skill-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 1s ease;
+        }
+
+        .skill-progress-blue {
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+        }
+
+        .skill-progress-red {
+            background: linear-gradient(to right, #ef4444, #dc2626);
+        }
+
+        
+        
+
+       
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+        }
+
+        .footer-subtext {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-image {
+                max-width: 350px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+       
+.pfe-video-container {
+    position: relative;
+    width: 100vw;          
+    height: 90vh;          
+    margin-left: calc(-50vw + 50%); 
+    border-radius: 0;     
+    overflow: hidden;
+    box-shadow: none;      
+}
+
+.pfe-video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   
+    
+}
+
+
+.pfe-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.1)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    color: white;
+}
+
+.pfe-overlay h3 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.pfe-overlay p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+.contact-icons {
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.contact-icons a {
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-icons a:hover {
+    transform: translateY(-4px) scale(1.1);
+    color: #6366f1;
+}
+
+#contact .social-links a {
+    color: #4c1d2f;                
+    background: #f3f4f6;           
+    border: 1px solid #e5e7eb;
+}
+
+#contact .social-links a:hover {
+    background: #eb2592;
+    color: white;
+    transform: translateY(-4px) scale(1.1);
+}
+
+.btn-gradient {
+    margin-top: 2.5rem;
+    padding: 0.9rem 2.5rem;
+    border-radius: 999px; 
+    border: none;
+    background: linear-gradient(135deg, #4c1d2f, #a8436a);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 25px rgba(116, 30, 49, 0.35);
+    transition: all 0.35s ease;
+}
+
+
+.btn-gradient:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 35px rgba(124, 58, 237, 0.45);
+    background: linear-gradient(135deg, #7c2a4a, #d85486);
+}
+
+
+.btn-gradient:active {
+    transform: translateY(-1px);
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 1.5rem;
+}
+
+.project-gallery img {
+    width: 100%;
+    height: 220px;          
+    object-fit: cover;      
+    border-radius: 0;       
+    box-shadow: none;       
+    transition: transform 0.3s ease;
+}
+
+.projects-grid {
+    justify-items: center; 
+}
+
+.project-card {
+    width: 100%;
+    max-width: 720px;          
+    border-radius: 1rem;
+    box-shadow: 0 18px 40px rgba(76, 29, 47, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(76, 29, 47, 0.18);
+}
+
+
+.project-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #4c1d2f;
+}
+
+
+.project-description {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #4b5563;
+}
+
+
+.project-category {
+    background: rgba(76, 29, 47, 0.08);
+    color: #4c1d2f;
+    font-weight: 600;
+}
+
+
+.tech-badge {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    font-weight: 500;
+}
+
+
+.project-link {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.link-code {
+    border: 2px solid rgba(76, 29, 47, 0.25);
+    color: #4c1d2f;
+}
+
+.link-code:hover {
+    background: #4c1d2f;
+    color: white;
+    border-color: #4c1d2f;
+}
+
+.link-demo {
+    background: linear-gradient(135deg, #4c1d2f, #a8436a);
+}
+
+.link-demo:hover {
+    opacity: 0.9;
+}
+
+
+.project-gallery img:hover {
+    transform: scale(1.03);
+}
+
+.project-description-box {
+    max-width: 850px;
+    margin: 3rem auto 0;
+    padding: 2.5rem 2.5rem;
+    text-align: center;
+}
+
+.project-desc-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #4c1d2f;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.project-desc-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4b5563;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.project-desc-text span {
+    color: #a8436a;
+    font-weight: 600;
+}
+
+.project-info-box {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+}
+
+.project-info-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #4c1d2f;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.project-info-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #4b5563;
+    max-width: 760px;
+    margin: 0 auto 1.2rem;
+}
+
+.project-info-text span {
+    color: #a8436a;
+    font-weight: 600;
+}
+
+.project-note {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+
+#about {
+    background: linear-gradient(135deg, #fff, #fdf2f8);
+}
+
+.about-grid {
+    gap: 4rem;
+}
+
+
+.about-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(76, 29, 47, 0.12);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: 0 20px 45px rgba(76, 29, 47, 0.12);
+    transition: all 0.35s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(76, 29, 47, 0.18);
+}
+
+
+.about-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #4c1d2f;
+}
+
+
+.about-card p {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #4b5563;
+}
+
+
+
+.experience-item {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1.8rem;
+    border: none;
+}
+
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #4c1d2f, #a8436a);
+    border-radius: 50%;
+}
+
+.experience-item::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 22px;
+    width: 2px;
+    height: 100%;
+    background: rgba(76, 29, 47, 0.25);
+}
+
+.experience-item:last-child::after {
+    display: none;
+}
+
+.experience-title {
+    font-weight: 700;
+    color: #4c1d2f;
+}
+
+.experience-company {
+    font-size: 0.9rem;
+    color: #a8436a;
+    font-weight: 600;
+}
+
+.experience-period {
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+
+
+.cert-card {
+    background: linear-gradient(135deg, #fff, #fdf2f8);
+    border-radius: 1rem;
+    padding: 1rem;
+    text-align: center;
+    border: 1px solid rgba(76, 29, 47, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.cert-card:hover {
+    transform: scale(1.05);
+}
+
+.cert-name {
+    font-weight: 700;
+    color: #4c1d2f;
+}
+
+.cert-year {
+    color: #6b7280;
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    background: transparent;   
+    border-bottom: none;
+    transition: background 0.3s ease;
+}
+
+
+.navbar.scrolled {
+    background: white;         
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.logo-text {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #4c1d2f;
+}
+
+
+.nav-menu {
+    display: flex;
+    gap: 2.2rem;
+}
+
+
+.nav-menu a {
+    text-decoration: none;
+    color: #374151;
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+
+.nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #4c1d2f;
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: #4c1d2f;
+}
+
+
+.mobile-menu-btn {
+    font-size: 1.8rem;
+    color: #4c1d2f;
+}
+
+
+#skills {
+    background: linear-gradient(135deg, #fff, #fdf2f8);
+}
+
+.skills-grid {
+    gap: 4rem;
+}
+
+
+.skill-category {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(76, 29, 47, 0.12);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 20px 45px rgba(76, 29, 47, 0.12);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.skill-category:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(76, 29, 47, 0.18);
+}
+
+
+.skill-category h3 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #4c1d2f;
+    margin-bottom: 2rem;
+}
+
+
+.skill-item {
+    margin-bottom: 1.4rem;
+}
+
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.skill-name {
+    font-weight: 600;
+    color: #374151;
+}
+
+.skill-percentage {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+
+.skill-bar {
+    height: 10px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+
+.skill-progress {
+    height: 100%;
+    border-radius: 999px;
+    animation: loadSkill 1.4s ease forwards;
+}
+
+
+.skill-progress-blue {
+    background: linear-gradient(to right, #2563eb, #60a5fa);
+}
+
+
+.skill-progress-red {
+    background: linear-gradient(to right, #4c1d2f, #d85486);
+}
+
+
+@keyframes loadSkill {
+    from {
+        width: 0;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .skill-category {
+        padding: 2rem;
+    }
+
+    .skill-category h3 {
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo-container">
+                
+                <span class="logo-text">ER-RAJI SAFAA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+    
+    
+    <section id="home" class="hero">
+      
+        
+        
+        <h1>
+            Web Developer &<br>
+            <span class="gradient-text">Security <br>Specialist</span>
+        </h1>
+        
+        <p class="hero-description">
+    Building <strong>secure</strong> and <strong>scalable</strong> web applications
+    while <br>protecting them from cyber threats
+</p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+                <span>View Projects</span>
+                <span>→</span>
+            </a>
+            
+        </div>
+
+   
+    </section>
+
+  
+    <section id="about" class="section-white">
+        <div class="section-container">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">
+    Passionate about building secure, scalable, and impactful digital solutions
+</p>
+            
+            <div class="about-grid">
+                <div>
+                    <div class="about-card">
+                        <h3>
+                            <span style="color: #2563eb;">💻</span>
+                            Web Development
+                        </h3>
+                        <p>
+                            Passionate full-stack developer specializing in building modern, responsive web applications. 
+                            I work with cutting-edge technologies like React, Node.js, laravel,javascript, cloud platforms to deliver 
+                            high-performance solutions.
+                        </p>
+                    </div>
+                    <br>
+                    <div class="about-card">
+                        <h3>
+                            <span style="color: #ef4444;">🔒</span>
+                            Cybersecurity
+                        </h3>
+                        <p>
+                            Currently pursuing cybersecurity studies with hands-on experience in penetration testing, 
+                            vulnerability assessment, and security auditing. Committed to building secure applications 
+                            and protecting digital assets.
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="about-card">
+                        <h3>💼 Experience</h3>
+                       <div class="experience-item">
+                            <div class="experience-title">Full Stack Web Developer</div>
+                            <div class="experience-company">Freelance</div>
+                            <div class="experience-period">2023 - 2025</div>
+                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                                Developed responsive web applications using modern technologies and frameworks
+                            </p>
+                        </div>
+                        <div class="experience-item">
+                            <div class="experience-title">Ambassadrice CO </div>
+                            <div class="experience-company">CO Center Orienter</div>
+                            <div class="experience-period">2024 (8 mois)</div>
+                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                                Represented and promoted the center's services and programs
+                            </p>
+                        </div>
+                        <div class="experience-item">
+                            <div class="experience-title">Stage - Cour d'Appel</div>
+                            <div class="experience-company">Cour d'Appel</div>
+                            <div class="experience-period">2025</div>
+                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                                Gained legal administrative experience and court procedures
+                            </p>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="about-card">
+                        <h3>🏆 Certifications</h3>
+                        <div class="cert-grid">
+                            <div class="cert-card">
+                                <div style="color: #2563eb; margin-bottom: 0.5rem;">🛡️</div>
+                                <div class="cert-name">+20 Certificates of 365 Data Science </div>
+                                <div class="cert-year">2024</div>
+                            </div>
+                            <div class="cert-card">
+                                <div style="color: #ef4444; margin-bottom: 0.5rem;">🔓</div>
+                                <div class="cert-name">Diplome TS DEV WOFS</div>
+                                <div class="cert-year">2025</div>
+                            </div>
+                            <div class="cert-card">
+                                <div style="color: #10b981; margin-bottom: 0.5rem;">☁️</div>
+                                <div class="cert-name">BAC sience physique</div>
+                                <div class="cert-year">2023</div>
+                            </div>
+                            <div class="cert-card">
+                                <div style="color: #9333ea; margin-bottom: 0.5rem;">💻</div>
+                                <div class="cert-name">Cybersecurity</div>
+                                <div class="cert-year">2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    
+
+<section id="projects">
+     <div class="section-container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">
+                A collection of my work spanning web development and cybersecurity
+            </p>
+    <div class="pfe-video-container">
+        <video autoplay muted loop playsinline>
+            <source src="WhatsApp Video 2026-01-06 at 11.12.21 AM.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <div class="pfe-overlay">
+            <h3>JOB BOARD</h3>
+           
+        </div>
+    </div>
+  
+<div class="project-description-box">
+    <h3 class="project-desc-title">Job Board Platform</h3>
+
+    <p class="project-desc-text">
+        A full-stack job board application built with
+        <span>React</span> and <span>Laravel</span>,
+        enabling companies to post job listings and candidates
+        to browse and apply. The platform focuses on clean UI,
+        secure backend APIs, and scalable architecture.
+    </p>
+</div>
+</section>
+<section class="section-white">
+    <div class="section-container">
+        <h2 class="section-title">Project Assignment</h2>
+
+        <div class="project-gallery">
+            <img src="imageT.png">
+            <img src="imageA.png">
+            <img src="imageB.png">
+            <img src="imageC.png">
+            <img src="imageD.png">
+            <img src="imageE.png">
+        </div>
+    </div>
+    
+<div class="project-info-box">
+    <h3 class="project-info-title">Judicial Officers Management System</h3>
+
+    <p class="project-info-text">
+        A full-stack web application built with
+        <span>React</span> and <span>Laravel</span>
+        to manage judicial officers and related administrative processes.
+        The system provides structured data management, record tracking,
+        and a user-friendly interface designed to support daily
+        operational workflows.
+    </p>
+
+    <p class="project-note">
+        Academic project developed as part of my studies.
+    </p>
+</div>
+</section>
+<section >
+   
+       
+               
+                <div class="project-card">
+                    <div class="project-color-bar color-blue"></div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div class="project-icon icon-blue">🌐</div>
+                            <span class="project-category">Web Development</span>
+                        </div>
+                        <h3 class="project-title">Blogging-platform</h3>
+                        <p class="project-description">
+                             work-in-progress blogging platform exploring authentication,
+CRUD operations, and scalable project structure.
+                        </p>
+                        <div class="tech-stack">
+                            <span class="tech-badge">React</span>
+                            <span class="tech-badge">Node.js</span>
+                            <span class="tech-badge">javascript</span>
+                            <span class="tech-badge">html</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/safaaerraji/blogging-platform" class="project-link link-code" target="_blank">Code</a>
+                            <a href="#" class="project-link link-demo">Demo</a>
+                        </div>
+                    </div>
+                </div>
+
+               
+                
+                            
+
+</section>
+<section id="skills" class="section-white">
+    <div class="section-container">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">
+            Technical skills in web development and cybersecurity
+        </p>
+
+        <div class="skills-grid">
+           
+            <div class="skill-category">
+                <h3>💻 Web Development</h3>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">HTML / CSS</span>
+                        <span class="skill-percentage skill-percentage-blue">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-blue" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">JavaScript</span>
+                        <span class="skill-percentage skill-percentage-blue">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-blue" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">React.js</span>
+                        <span class="skill-percentage skill-percentage-blue">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-blue" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Laravel</span>
+                        <span class="skill-percentage skill-percentage-blue">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-blue" style="width: 75%;"></div>
+                    </div>
+                </div>
+                 <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">SQL & NOSQL</span>
+                        <span class="skill-percentage skill-percentage-blue">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-blue" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="skill-category">
+                <h3>🔐 Cybersecurity</h3>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">OWASP Top 10</span>
+                        <span class="skill-percentage skill-percentage-red">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-red" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Web Vulnerability Scanning</span>
+                        <span class="skill-percentage skill-percentage-red">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-red" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Penetration Testing</span>
+                        <span class="skill-percentage skill-percentage-red">75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-red" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Linux & Networking</span>
+                        <span class="skill-percentage skill-percentage-red">70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-red" style="width: 70%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Encryption basics</span>
+                        <span class="skill-percentage skill-percentage-red">70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress skill-progress-red" style="width: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="contact" class="section-white">
+    <div class="section-container">
+
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+            Let's connect
+        </p>
+
+        <div class="social-links contact-icons">
+
+            
+            <a href="https://github.com/safaaerraji" target="_blank" aria-label="GitHub">
+                <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+
+            
+            <a href="mailto:errajisafaa10@gmail.com" aria-label="Email">
+                <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/>
+                </svg>
+            </a>
+
+            
+            <a href="https://www.linkedin.com/in/safaa erraji" target="_blank" aria-label="LinkedIn">
+                <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.79-1.75-1.764 0-.974.784-1.764 1.75-1.764s1.75.79 1.75 1.764c0 .974-.784 1.764-1.75 1.764zm13.5 11.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-10h3v1.529c1.396-2.586 7-2.777 7 2.476v5.995z"/>
+                </svg>
+            </a>
+
+            
+            <a href="tel:+212607179996" aria-label="Phone">
+                <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6.62 10.79a15.093 15.093 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1c-9.39 0-17-7.61-17-17a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.59a1 1 0 01-.25 1.01l-2.2 2.18z"/>
+                </svg>
+            </a>
+
+        </div>
+    </div>
+      
+        <div style="text-align:center;">
+            <a href="mailto:safaa.erraji@email.com">
+                <button class="btn-gradient">Let’s Work Together</button>
+            </a>
+        </div>
+    </div>
+</section>
+
+    
