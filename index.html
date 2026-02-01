@@ -14,8 +14,8 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
+            color: #8f8989;
+            background: black
         }
 
         .navbar {
@@ -394,7 +394,7 @@
         }
 
         .cert-card {
-            background: white;
+            background: black;
             padding: 0.75rem;
             border-radius: 0.5rem;
             border: 1px solid #e5e7eb;
@@ -1024,69 +1024,90 @@
     color: #6b7280;
 }
 
-
+/* ===== DARK GLASS NAVBAR ===== */
 .navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 999;
-    background: transparent;   
-    border-bottom: none;
-    transition: background 0.3s ease;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.35s ease;
 }
 
-
+/* On scroll */
 .navbar.scrolled {
-    background: white;         
-    border-bottom: 1px solid #e5e7eb;
+  background: rgba(0, 0, 0, 0.75);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
 }
 
+/* Container */
+.nav-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 1.2rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
+/* Logo */
 .logo-text {
-    font-size: 1.6rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #4c1d2f;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: white;
 }
 
-
+/* Menu */
 .nav-menu {
-    display: flex;
-    gap: 2.2rem;
+  list-style: none;
+  display: flex;
+  gap: 2.8rem;
 }
-
 
 .nav-menu a {
-    text-decoration: none;
-    color: #374151;
-    font-weight: 600;
-    font-size: 0.9rem;
-    position: relative;
-    transition: color 0.3s ease;
+  text-decoration: none;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
 }
 
-
+/* Underline hover */
 .nav-menu a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    background: #4c1d2f;
-    transition: width 0.3s ease;
-}
-
-.nav-menu a:hover::after,
-.nav-menu a.active::after {
-    width: 100%;
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #f5c2d6, #c7b8ff);
+  transition: width 0.35s ease;
 }
 
 .nav-menu a:hover,
 .nav-menu a.active {
-    color: #4c1d2f;
+  color: white;
 }
 
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+/* Mobile button */
+.mobile-menu-btn {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
 
 .mobile-menu-btn {
     font-size: 1.8rem;
@@ -1191,8 +1212,403 @@
         text-align: center;
     }
 }
+
+/* ===== HERO DARK ===== */
+.hero-dark {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1b1b1b, #000);
+  display: flex;
+  align-items: center;
+  padding: 6rem 2rem;
+  color: #fff;
+}
+
+.hero-wrapper {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+.hero-wrapper {
+  direction: rtl;
+}
+
+.hero-text {
+  direction: ltr;
+}
+
+/* ===== PROFILE IMAGE ===== */
+.profile-zone {
+  position: relative;
+  width: 340px;
+  height: 340px;
+  margin: auto;
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  z-index: 2;
+  position: relative;
+}
+
+/* Rings */
+.orbit {
+  position: absolute;
+  inset: -25px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.orbit-2 {
+  inset: -45px;
+}
+
+.orbit-3 {
+  inset: -65px;
+}
+
+/* ===== TEXT ===== */
+.hero-text {
+  max-width: 520px;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+  margin-bottom: 1.5rem;
+  font-size: .85rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.hero-text h1 {
+  font-size: 4.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.hero-text h1 span {
+  font-weight: 300;
+  color: var(--soft-pink);
+}
+
+.hero-text h2 {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  color: #d1d5db;
+}
+
+.hero-text p {
+  margin-top: 1.6rem;
+  color: #9ca3af;
+  line-height: 1.8;
+  max-width: 460px;
+}
+
+/* ===== BUTTONS ===== */
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-white {
+  background: white;
+  color: black;
+  padding: .9rem 2.2rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-dark {
+  border: 1px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: .9rem 2.2rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.btn-dark:hover {
+  background: white;
+  color: black;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero-wrapper {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}
+:root {
+  --soft-pink: #f5c2d6;
+  --soft-purple: #c7b8ff;
+  --soft-glow: rgba(245, 194, 214, 0.25);
+}
+@keyframes slowRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-1 {
+  animation: slowRotate 30s linear infinite;
+}
+
+.orbit-2 {
+  animation: slowRotate 45s linear infinite reverse;
+}
+
+.orbit-3 {
+  animation: slowRotate 60s linear infinite;
+}
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.profile-zone {
+  transition: transform 0.5s ease;
+}
+
+.profile-zone:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+.profile-pic {
+  animation: float 6s ease-in-out infinite;
+}
+
+
+section {
+    background: black;
+    color: white;
+}
+
+.section-white {
+    background: black !important;
+    color: white !important;
+}
+.section-title,
+.section-subtitle,
+.about-card h3,
+.about-card p,
+.project-desc-title,
+.project-desc-text,
+.skill-category h3,
+.skill-name,
+.skill-percentage,
+.project-title,
+.project-description,
+.project-category,
+.cert-name,
+.cert-year {
+    color: white !important;
+}
+
+.btn-white {
+    background: white;
+    color: black;
+}
+
+.btn-dark {
+    background: #333;
+    color: white;
+}
+
+.about-card,
+.project-card,
+.skill-category,
+.cert-card {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid #555;
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.tech-badge {
+    background: #444;
+    color: white;
+}
+
+.project-category {
+    background: #222;
+    color: white;
+}
+  .cert-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.55rem 1.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #7c2d12, #a8436a);
+    box-shadow: 0 10px 30px rgba(168,67,106,0.35);
+    transition: all 0.35s ease;
+}
+
+.cert-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(168,67,106,0.55);
+}
+.project-box {
+  background: #0b0b0b;
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.project-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-box-header h3 {
+  font-size: 1.1rem;
+}
+
+.project-box-content {
+  display: none;
+  margin-top: 1.5rem;
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project-box {
+  background: #0b0b0b;
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.project-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-box-header h3 {
+  font-size: 1.1rem;
+}
+
+.project-box-content {
+  display: none;
+  margin-top: 1.5rem;
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.project-box {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.01)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  padding: 1.8rem;
+  margin-top: 2.5rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+}
+.project-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-box-header h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.toggle-btn,
+.project-link {
+    background-color: #ff4d6d; /* couleur principale */
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none; /* حتى links مايكونوش underline */
+    display: inline-block;
+}
+
+.toggle-btn:hover,
+.project-link:hover {
+    background-color: #ff667f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.toggle-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,77,109,0.4);
+}
     </style>
 </head>
+<script>
+  const navbar = document.getElementById("navbar");
+
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add("scrolled");
+    } else {
+      navbar.classList.remove("scrolled");
+    }
+  });
+</script>
 <body>
     
     <nav class="navbar" id="navbar">
@@ -1212,31 +1628,46 @@
         </div>
     </nav>
     
-    
-    <section id="home" class="hero">
-      
-        
-        
-        <h1>
-            Web Developer &<br>
-            <span class="gradient-text">Security <br>Specialist</span>
-        </h1>
-        
-        <p class="hero-description">
-    Building <strong>secure</strong> and <strong>scalable</strong> web applications
-    while <br>protecting them from cyber threats
-</p>
+    <section class="hero-dark" id="home">
+  <div class="hero-wrapper">
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn btn-primary">
-                <span>View Projects</span>
-                <span>→</span>
-            </a>
-            
-        </div>
+    <!-- LEFT : IMAGE -->
+    <div class="profile-zone">
+      <span class="orbit orbit-1"></span>
+      <span class="orbit orbit-2"></span>
+      <span class="orbit orbit-3"></span>
 
-   
-    </section>
+      <img src="imageP.png" alt="profile" class="profile-pic">
+    </div>
+
+    <!-- RIGHT : TEXT -->
+    <div class="hero-text">
+      <div class="availability">
+        <span class="dot"></span>
+        Available for new projects & internships
+      </div>
+
+      <h1>
+        Safaa<br>
+        <span>Er-raji</span>
+      </h1>
+
+      <h2>Full Stack Web Developer & Cybersecurity Student</h2>
+
+      <p>
+        Junior full stack web developer and cybersecurity student, 
+       passionate about building modern, secure, and high-performance web applications. 
+     Skilled in React, Laravel, JavaScript, and web security practices.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-white">View My Projects</a>
+        <a href="#contact" class="btn-dark">Contact Me</a>
+      </div>
+    </div>
+
+  </div>
+</section>
 
   
     <section id="about" class="section-white">
@@ -1247,189 +1678,206 @@
 </p>
             
             <div class="about-grid">
-                <div>
-                    <div class="about-card">
-                        <h3>
-                            <span style="color: #2563eb;">💻</span>
-                            Web Development
-                        </h3>
-                        <p>
-                            Passionate full-stack developer specializing in building modern, responsive web applications. 
-                            I work with cutting-edge technologies like React, Node.js, laravel,javascript, cloud platforms to deliver 
-                            high-performance solutions.
-                        </p>
-                    </div>
-                    <br>
-                    <div class="about-card">
-                        <h3>
-                            <span style="color: #ef4444;">🔒</span>
-                            Cybersecurity
-                        </h3>
-                        <p>
-                            Currently pursuing cybersecurity studies with hands-on experience in penetration testing, 
-                            vulnerability assessment, and security auditing. Committed to building secure applications 
-                            and protecting digital assets.
-                        </p>
-                    </div>
+    <div>
+        <div class="about-card">
+            <h3>🏆 Certifications</h3>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div style="color: #9333ea; margin-bottom: 0.5rem;">💻</div>
+                    <div class="cert-name">Cybersecurity</div>
+                    <div class="cert-year">2024</div>
                 </div>
-
-                <div>
-                    <div class="about-card">
-                        <h3>💼 Experience</h3>
-                       <div class="experience-item">
-                            <div class="experience-title">Full Stack Web Developer</div>
-                            <div class="experience-company">Freelance</div>
-                            <div class="experience-period">2023 - 2025</div>
-                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
-                                Developed responsive web applications using modern technologies and frameworks
-                            </p>
-                        </div>
-                        <div class="experience-item">
-                            <div class="experience-title">Ambassadrice CO </div>
-                            <div class="experience-company">CO Center Orienter</div>
-                            <div class="experience-period">2024 (8 mois)</div>
-                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
-                                Represented and promoted the center's services and programs
-                            </p>
-                        </div>
-                        <div class="experience-item">
-                            <div class="experience-title">Stage - Cour d'Appel</div>
-                            <div class="experience-company">Cour d'Appel</div>
-                            <div class="experience-period">2025</div>
-                            <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
-                                Gained legal administrative experience and court procedures
-                            </p>
-                        </div>
-                    </div>
-                    <br>
-                    <div class="about-card">
-                        <h3>🏆 Certifications</h3>
-                        <div class="cert-grid">
-                            <div class="cert-card">
-                                <div style="color: #2563eb; margin-bottom: 0.5rem;">🛡️</div>
-                                <div class="cert-name">+20 Certificates of 365 Data Science </div>
-                                <div class="cert-year">2024</div>
-                            </div>
-                            <div class="cert-card">
-                                <div style="color: #ef4444; margin-bottom: 0.5rem;">🔓</div>
-                                <div class="cert-name">Diplome TS DEV WOFS</div>
-                                <div class="cert-year">2025</div>
-                            </div>
-                            <div class="cert-card">
-                                <div style="color: #10b981; margin-bottom: 0.5rem;">☁️</div>
-                                <div class="cert-name">BAC sience physique</div>
-                                <div class="cert-year">2023</div>
-                            </div>
-                            <div class="cert-card">
-                                <div style="color: #9333ea; margin-bottom: 0.5rem;">💻</div>
-                                <div class="cert-name">Cybersecurity</div>
-                                <div class="cert-year">2024</div>
-                            </div>
-                        </div>
-                    </div>
+                
+                <div class="cert-card">
+                    <div style="color: #ef4444; margin-bottom: 0.5rem;">🔓</div>
+                    <div class="cert-name">Diplome TS DEV WOFS</div>
+                    <div class="cert-year">2025</div>
                 </div>
+                <div class="cert-card">
+                    <div style="color: #10b981; margin-bottom: 0.5rem;">☁️</div>
+                    <div class="cert-name">BAC sience physique</div>
+                    <div class="cert-year">2023</div>
+                </div>
+                <div class="cert-card">
+                    <div style="color: #2563eb; margin-bottom: 0.5rem;">🛡️</div>
+                    <div class="cert-name">+20 Certificates of 365 Data Science </div>
+                    <div class="cert-year">2024</div>
+                    <a href="certifications.html" class="cert-btn">
+    View Certificates
+</a>
+                </div>
+                
             </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="about-card">
+            <h3>💼 Experience</h3>
+            <div class="experience-item">
+                <div class="experience-title">Full Stack Web Developer</div>
+                <div class="experience-company">Freelance</div>
+                <div class="experience-period">2023 - 2025</div>
+                <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                    Developed responsive web applications using modern technologies and frameworks
+                </p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Ambassadrice CO </div>
+                <div class="experience-company">CO Center Orienter</div>
+                <div class="experience-period">2024 (8 mois)</div>
+                <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                    Represented and promoted the center's services and programs
+                </p>
+            </div>
+            <div class="experience-item">
+                <div class="experience-title">Stage - Cour d'Appel</div>
+                <div class="experience-company">Cour d'Appel</div>
+                <div class="experience-period">2025</div>
+                <p style="font-size: 0.875rem; color: #4b5563; margin-top: 0.25rem;">
+                    Gained legal administrative experience and court procedures
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
         </div>
     </section>
 
     
     
+<section id="projects" class="projects-section">
+  <div class="section-container">
 
-<section id="projects">
-     <div class="section-container">
-            <h2 class="section-title">Featured Projects</h2>
-            <p class="section-subtitle">
-                A collection of my work spanning web development and cybersecurity
-            </p>
-    <div class="pfe-video-container">
-        <video autoplay muted loop playsinline>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-subtitle">
+      A collection of my work spanning web development and cybersecurity
+    </p>
+
+    <!-- PROJECT 1 -->
+    <div class="project-box">
+      <div class="project-box-header">
+        <h3>Job Board Platform</h3>
+        <button class="toggle-btn" onclick="toggleProject(this)">View Project</button>
+      </div>
+
+      <div class="project-box-content">
+
+        <!-- VIDEO -->
+        <div class="pfe-video-container">
+          <video autoplay muted loop playsinline>
             <source src="WhatsApp Video 2026-01-06 at 11.12.21 AM.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-
-        <div class="pfe-overlay">
+          </video>
+          <div class="pfe-overlay">
             <h3>JOB BOARD</h3>
-           
+          </div>
         </div>
+
+        <!-- DESCRIPTION -->
+        <div class="project-description-box">
+          <p class="project-desc-text">
+            A full-stack job board application built with
+            <span>React</span> and <span>Laravel</span>,
+            enabling companies to post job listings and candidates
+            to browse and apply. The platform focuses on clean UI,
+            secure backend APIs, and scalable architecture.
+          </p>
+        </div>
+
+      </div>
     </div>
-  
-<div class="project-description-box">
-    <h3 class="project-desc-title">Job Board Platform</h3>
 
-    <p class="project-desc-text">
-        A full-stack job board application built with
-        <span>React</span> and <span>Laravel</span>,
-        enabling companies to post job listings and candidates
-        to browse and apply. The platform focuses on clean UI,
-        secure backend APIs, and scalable architecture.
-    </p>
-</div>
-</section>
-<section class="section-white">
-    <div class="section-container">
-        <h2 class="section-title">Project Assignment</h2>
+    <!-- PROJECT 2 -->
+    <div class="project-box">
+      <div class="project-box-header">
+        <h3>Judicial Officers Management System</h3>
+        <button class="toggle-btn" onclick="toggleProject(this)">View Project</button>
+      </div>
 
+      <div class="project-box-content">
+
+        <!-- GALLERY -->
         <div class="project-gallery">
-            <img src="imageT.png">
-            <img src="imageA.png">
-            <img src="imageB.png">
-            <img src="imageC.png">
-            <img src="imageD.png">
-            <img src="imageE.png">
+          <img src="imageT.png">
+          <img src="imageA.png">
+          <img src="imageB.png">
+          <img src="imageC.png">
+          <img src="imageD.png">
+          <img src="imageE.png">
         </div>
+
+        <!-- DESCRIPTION -->
+        <div class="project-info-box">
+          <p class="project-info-text">
+            A full-stack web application built with
+            <span>React</span> and <span>Laravel</span>
+            to manage judicial officers and related administrative processes.
+          </p>
+
+          <p class="project-note">
+            Academic project developed as part of my studies.
+          </p>
+        </div>
+
+      </div>
     </div>
-    
-<div class="project-info-box">
-    <h3 class="project-info-title">Judicial Officers Management System</h3>
 
-    <p class="project-info-text">
-        A full-stack web application built with
-        <span>React</span> and <span>Laravel</span>
-        to manage judicial officers and related administrative processes.
-        The system provides structured data management, record tracking,
-        and a user-friendly interface designed to support daily
-        operational workflows.
-    </p>
+    <!-- PROJECT 3 -->
+    <div class="project-box">
+      <div class="project-box-header">
+        <h3>Blogging Platform</h3>
+        <button class="toggle-btn" onclick="toggleProject(this)">View Project</button>
+      </div>
 
-    <p class="project-note">
-        Academic project developed as part of my studies.
-    </p>
-</div>
+      <div class="project-box-content">
+
+        <div class="project-card">
+          <div class="project-color-bar color-blue"></div>
+
+          <div class="project-content">
+            <div class="project-header">
+              <div class="project-icon icon-blue">🌐</div>
+              <span class="project-category">Web Development</span>
+            </div>
+
+            <p class="project-description">
+              Work-in-progress blogging platform exploring authentication,
+              CRUD operations, and scalable project structure.
+            </p>
+
+            <div class="tech-stack">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">Node.js</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">HTML</span>
+            </div>
+
+            <div class="project-links">
+              <a href="https://github.com/safaaerraji/blogging-platform" target="_blank">Code</a>
+              <a href="#">Demo</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
 </section>
-<section >
-   
-       
-               
-                <div class="project-card">
-                    <div class="project-color-bar color-blue"></div>
-                    <div class="project-content">
-                        <div class="project-header">
-                            <div class="project-icon icon-blue">🌐</div>
-                            <span class="project-category">Web Development</span>
-                        </div>
-                        <h3 class="project-title">Blogging-platform</h3>
-                        <p class="project-description">
-                             work-in-progress blogging platform exploring authentication,
-CRUD operations, and scalable project structure.
-                        </p>
-                        <div class="tech-stack">
-                            <span class="tech-badge">React</span>
-                            <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">javascript</span>
-                            <span class="tech-badge">html</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/safaaerraji/blogging-platform" class="project-link link-code" target="_blank">Code</a>
-                            <a href="#" class="project-link link-demo">Demo</a>
-                        </div>
-                    </div>
-                </div>
+<script>
+function toggleProject(btn) {
+  const content = btn.closest(".project-box").querySelector(".project-box-content");
+  const isOpen = content.style.display === "block";
 
-               
-                
-                            
+  document.querySelectorAll(".project-box-content").forEach(c => c.style.display = "none");
+  document.querySelectorAll(".toggle-btn").forEach(b => b.innerText = "View Project");
 
-</section>
+  if (!isOpen) {
+    content.style.display = "block";
+    btn.innerText = "Close";
+  }
+}
+</script>
 <section id="skills" class="section-white">
     <div class="section-container">
         <h2 class="section-title">Skills</h2>
